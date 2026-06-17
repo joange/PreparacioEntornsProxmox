@@ -1,0 +1,106 @@
+site_name: Creació d'entorns aïllats amb Proxmox VE
+site_description: Guia pas a pas per a la creació d'entorns Proxmox VE. Aquests entorns permeten la realització d'examnes i pràctiques de manera aïllada de l'exterior lliure de assistents d'IA.
+site_author: Joan Gerard Camarena
+#site_url: https://prg-eljust.github.io/prg/
+docs_dir: "docs"
+site_dir: "site"
+
+
+theme:
+  name: material
+  logo: img/logojaume.png
+  favicon: img/logojaume.png
+  language: ca
+  palette: 
+    # Palette toggle for light mode
+    - scheme: default
+      primary: grey
+      toggle:
+        icon: material/brightness-7 
+        name: Mode oscur
+    # Palette toggle for dark mode
+    - scheme: slate
+      primary: blue grey
+      toggle:
+        icon: material/brightness-4
+        name: Mode clar
+  features:
+#    - navigation.tabs
+#    - navigation.tabs.sticky
+#    - navigation.top # Botó de "Back to top"
+#    - navigation.footer
+#    - toc.follow
+    - content.code.copy
+    - content.code.annotate
+    - content.code.annotate
+
+
+extra:
+  social:
+    - icon: fontawesome/solid/paper-plane
+      link: mailto:jg.camarenaestruch@edu.gva.es
+      name: Contacte
+  analytics:
+    provider: google
+    property: G-GJ8MB56SLW
+  consent:
+    title: Consentiment de Cookies
+    description: Utilitzem cookies per reconèixer les vostres visites i preferències repetides, així com per mesurar l'eficàcia de la nostra documentació i si els usuaris troben el que estan cercant. Amb el vostre consentiment, ens esteu ajudant a millorar la nostra documentació.
+
+copyright: Creació d'entorns aïllats amb Proxmox VE by Joan Gerard Camarena es troba sota llicència CC BY-NC-SA 4.0 - <a href="#__consent">Canvia la configuració de les cookies</a>
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.caret
+  - pymdownx.mark
+  - pymdownx.tilde
+  - pymdownx.blocks.caption
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.tabbed:
+      alternate_style: true
+  - attr_list
+  - md_in_html
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      linenums: true
+      anchor_linenums: true
+      auto_title: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav: 
+  - 01 Objectiu del treball: 0_objectiu.md
+  - 02 Instal·lació de la màquina virtual base: 1_vm.md
+  - 03 Identificaciíon de màquina única (machine-id): 2_machine_id.md
+  - 04 Automatització de la creació d'usuaris i assignació de permisos: 3_automatitzacio.md
+  - 05 Tallafoc amb pfSense: 4_pfsense.md
+  - 06 Tallafoc amb iptables: 5_iptables.md
+
+
+extra_javascript:
+#  - https://polyfill.io/v3/polyfill.min.js?features=es6
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+extra_css:
+  - css/custom.css
+
+plugins:
+  - search
+  - social
+  - to-pdf:
+      enabled_if_env: ENABLE_PDF_EXPORT # export ENABLE_PDF_EXPORT=
+      output_path: pdf/prg.pdf
+      toc_level: 3
+      toc_title: "Continguts"
+      cover_title: "Apunts de Programació 1r DAM"
+      cover_subtitle: "Abdó Garcia, Paco Galera i Joan Gerard Camarena"
+      verbose: true
+      cover_logo: https://commons.wikimedia.org/wiki/File:Octicons-mark-github.svg

@@ -1,0 +1,833 @@
+
+<!doctype html>
+<html lang="ca" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Guia pas a pas per a la creació d'entorns Proxmox VE. Aquests entorns permeten la realització d'examnes i pràctiques de manera aïllada de l'exterior lliure de assistents d'IA.">
+      
+      
+        <meta name="author" content="Joan Gerard Camarena">
+      
+      
+      
+        <link rel="prev" href="../1_vm/">
+      
+      
+        <link rel="next" href="../3_automatitzacio/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../img/logojaume.png">
+      <meta name="generator" content="zensical-0.0.28">
+    
+    
+      
+        <title>Identificador de la màquina (machine-id) - Creació d'entorns aïllats amb Proxmox VE</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.6f2fbb28.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.dfe2e883.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/custom.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,a=__md_scope)=>JSON.parse(t.getItem(a.pathname+"."+e)),__md_set=(e,t,a=localStorage,_=__md_scope)=>{try{a.setItem(_.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-GJ8MB56SLW"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-GJ8MB56SLW",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-GJ8MB56SLW",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>if("undefined"!=typeof __md_analytics){var consent=__md_get("__consent");consent&&consent.analytics&&__md_analytics()}</script>
+  
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="grey" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-label="Navegació"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1-no-funciona-dhcp-als-clons-de-les-maquines-virtuals" class="md-skip">
+          Salta el contingut
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Capçalera">
+    <a href="./.." title="Creació d&#x27;entorns aïllats amb Proxmox VE" class="md-header__button md-logo" aria-label="Creació d'entorns aïllats amb Proxmox VE" data-md-component="logo">
+      
+  <img src="../img/logojaume.png" alt="Creació d'entorns aïllats amb Proxmox VE">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navegació">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Creació d'entorns aïllats amb Proxmox VE
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Identificador de la màquina (machine-id)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="grey" data-md-color-accent="indigo"  aria-label="Mode oscur"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mode oscur" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="indigo"  aria-label="Mode clar"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mode clar" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Cerca">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Cerca">
+  <button type="button" class="md-search__button">
+    Cerca
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegació" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Creació d&#x27;entorns aïllats amb Proxmox VE" class="md-nav__button md-logo" aria-label="Creació d'entorns aïllats amb Proxmox VE" data-md-component="logo">
+      
+  <img src="../img/logojaume.png" alt="Creació d'entorns aïllats amb Proxmox VE">
+
+    </a>
+    Creació d'entorns aïllats amb Proxmox VE
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0_objectiu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 Objectiu del treball
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1_vm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 Instal·lació de la màquina virtual base
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 Identificaciíon de màquina única (machine-id)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 Identificaciíon de màquina única (machine-id)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Taula de continguts">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Taula de continguts
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11-problema-tobat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. Problema tobat
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-automatitzacio-del-canvi-de-machine-id-amb-cloud-init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. Automatització del canvi de machine-id amb cloud-init
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.2. Automatització del canvi de machine-id amb cloud-init">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#121-fase-1-preparar-la-plantilla-dins-de-la-vm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2.1. Fase 1: Preparar la Plantilla (Dins de la VM)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#122-fase-2-configurar-la-plantilla-a-proxmox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2.2. Fase 2: Configurar la Plantilla (A Proxmox)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#123-fase-3-convertir-a-plantilla-i-clonar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2.3. Fase 3: Convertir a Plantilla i Clonar
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3_automatitzacio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 Automatització de la creació d'usuaris i assignació de permisos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4_pfsense/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 Tallafoc amb pfSense
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5_iptables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 Tallafoc amb iptables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Taula de continguts">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Taula de continguts
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11-problema-tobat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. Problema tobat
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-automatitzacio-del-canvi-de-machine-id-amb-cloud-init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. Automatització del canvi de machine-id amb cloud-init
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.2. Automatització del canvi de machine-id amb cloud-init">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#121-fase-1-preparar-la-plantilla-dins-de-la-vm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2.1. Fase 1: Preparar la Plantilla (Dins de la VM)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#122-fase-2-configurar-la-plantilla-a-proxmox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2.2. Fase 2: Configurar la Plantilla (A Proxmox)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#123-fase-3-convertir-a-plantilla-i-clonar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2.3. Fase 3: Convertir a Plantilla i Clonar
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+<h1 id="1-no-funciona-dhcp-als-clons-de-les-maquines-virtuals">1. No funciona DHCP als clons de les màquines virtuals !!!</h1>
+<h2 id="11-problema-tobat">1.1. Problema tobat</h2>
+<p>Si arranquem els clons, ens trobarem una sorpresa desagradable: No obtenen adreça IP via DHCP o pitjor encara , l'adreça IP que obtenen és la mateixa per a totes les màquines virtuals.</p>
+<p>Tot i que al procés de clonació canvia l'adreça MAC de la targeta de xarxa, i habitualment pensem que el servidor DHCP assignarà una adreça diferent, això no sempre és així. Alguns servidors DHCP poden associar l'adreça MAC amb una adreça IP específica. El problema és que en la petició DHCP (DHCP_REQUEST) la màquina virtual envia el seu <strong>machine-id</strong> (identificador únic de la màquina) i si aquest és el mateix en totes les màquines, el servidor DHCP pot interpretar que són la mateixa màquina i assignar-los la mateixa adreça IP.</p>
+<p>Com podràs observar, el fitxer <code>/etc/machine-id</code> conté un identificador únic per a cada màquina. Aquest identificador és generat durant la instal·lació del sistema operatiu i és utilitzat per diverses aplicacions i serveis per identificar de manera única la màquina.</p>
+<p>L'objectiu és canviar aquest identificador en cada clon de la màquina virtual per assegurar que cada una tingui un <strong>machine-id</strong> únic. Podriem entrar en cada maquina virtual i executar la comanda següent per generar un nou <strong>machine-id</strong>:</p>
+<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Bash</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
+<span class="normal"><a href="#__codelineno-0-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>sudo<span class="w"> </span>rm<span class="w"> </span>/etc/machine-id
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>sudo<span class="w"> </span>systemd-machine-id-setup
+</code></pre></div></td></tr></table></div>
+<p>També podriem esborrar-lo directament (escriure zeros) i reiniciar la màquina virtual per regenera-lo:</p>
+<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Bash</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
+<span class="normal"><a href="#__codelineno-1-2">2</a></span>
+<span class="normal"><a href="#__codelineno-1-3">3</a></span>
+<span class="normal"><a href="#__codelineno-1-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a>sudo<span class="w"> </span>truncate<span class="w"> </span>-s<span class="w"> </span><span class="m">0</span><span class="w"> </span>/etc/machine-id
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a>sudo<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>/var/lib/dbus/machine-id
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a>sudo<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>/etc/ssh/ssh_host_*
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a>sudo<span class="w"> </span>reboot
+</code></pre></div></td></tr></table></div>
+<p>Però això és poc pràctic si tenim moltes màquines virtuals. Per això, podem automatitzar aquest procés utilitzant un script que s'executi en el primer arrencada de la màquina virtual clonada.</p>
+<h2 id="12-automatitzacio-del-canvi-de-machine-id-amb-cloud-init">1.2. Automatització del canvi de machine-id amb <code>cloud-init</code></h2>
+<p>Podem utilitzar <strong>cloud-init</strong> per automatitzar el procés de canvi del <strong>machine-id</strong> en el primer arrencada de la màquina virtual clonada. Cloud-init és una eina que permet la configuració automàtica de màquines virtuals durant el seu primer arrencada. Aquesta és la forma "professional" i estàndard de la indústria per gestionar la personalització de VMs (no només en Proxmox, sinó també en AWS, Azure, Google Cloud, etc.). Resol automàticament el problema del <code>machine-id</code> i les claus SSH en cada clon.</p>
+<p>En lugar de limpiar manualmente los IDs <em>después</em> de clonar (reactivo), <code>cloud-init</code> prepara la plantilla para que <strong>genere nuevos IDs automáticamente</strong> en el <em>primer arranque</em> de cada clon (proactivo).</p>
+<p>El procés té 3 fases:</p>
+<ol>
+<li><strong>Fase 1:</strong> Instal·lar i netejar <code>cloud-init</code> dins de la VM plantilla.</li>
+<li><strong>Fase 2:</strong> Configurar la VM a Proxmox perquè <em>utilitzi</em> <code>cloud-init</code>.</li>
+<li><strong>Fase 3:</strong> Convertir en plantilla i clonar.</li>
+</ol>
+<hr />
+<h3 id="121-fase-1-preparar-la-plantilla-dins-de-la-vm">1.2.1. Fase 1: Preparar la Plantilla (Dins de la VM)</h3>
+<p>L'objectiu és tenir <code>cloud-init</code> instal·lat i "net", llest per executar-se en el proper arrencada.</p>
+<ol>
+<li>
+<p><strong>Inicia la teva VM</strong> que servirà com a plantilla.</p>
+</li>
+<li>
+<p><strong>Instal·la <code>cloud-init</code></strong> (si no ho està ja, moltes "cloud images" d'Ubuntu ja la porten):</p>
+<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Bash</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
+<span class="normal"><a href="#__codelineno-2-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>cloud-init
+</code></pre></div></td></tr></table></div>
+</li>
+<li>
+<p>Neteja la plantilla perquè no quedi rastre de la configuració actual. <code>cloud-init</code> té una comanda específica per a això.</p>
+<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Bash</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span>
+<span class="normal"><a href="#__codelineno-3-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="c1"># Aquesta comanda esborra logs, el machine-id, claus SSH, etc.</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a>sudo<span class="w"> </span>cloud-init<span class="w"> </span>clean<span class="w"> </span>--logs<span class="w"> </span>--seed
+</code></pre></div></td></tr></table></div>
+</li>
+<li>
+<p>Com a doble verificació (encara que <code>cloud-init clean</code> hauria de fer-ho), buida el <code>machine-id</code> manualment.</p>
+<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Bash</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span>
+<span class="normal"><a href="#__codelineno-4-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a>sudo<span class="w"> </span>truncate<span class="w"> </span>-s<span class="w"> </span><span class="m">0</span><span class="w"> </span>/etc/machine-id
+<a id="__codelineno-4-2" name="__codelineno-4-2"></a>sudo<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>/var/lib/dbus/machine-id
+</code></pre></div></td></tr></table></div>
+</li>
+<li>
+<p><strong>Apaga la VM</strong> des de dins:</p>
+<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Bash</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a>sudo<span class="w"> </span>shutdown<span class="w"> </span>now
+</code></pre></div></td></tr></table></div>
+</li>
+</ol>
+<p>La teva plantilla ja està "neta" a nivell de sistema operatiu.</p>
+<h3 id="122-fase-2-configurar-la-plantilla-a-proxmox">1.2.2. Fase 2: Configurar la Plantilla (A Proxmox)</h3>
+<p>Ara li diem a Proxmox que aquesta VM està preparada per <code>cloud-init</code>.</p>
+<ol>
+<li>A la interfície de Proxmox, selecciona la VM que acabes d'apagar.</li>
+<li>Vés a la pestanya <strong>Hardware</strong>.</li>
+<li>Fes clic a <strong><code>Afegir</code></strong> i selecciona <strong><code>Cloud-Init Drive</code></strong>.<ul>
+<li>Proxmox et demanarà que triiis un <em>storage</em> per guardar la configuració (un disc d'1MB). Tria'n un que sigui de tipus bloc (com <code>local-lvm</code>) o <code>ceph</code>.</li>
+<li>Això afegeix un disc virtual que la VM usarà per llegir la seva configuració en arrancar. <strong>Aquest és el "detonador"</strong> que activa <code>cloud-init</code> a l'inici.</li>
+</ul>
+</li>
+<li>Vés a la pestanya <strong>Cloud-Init</strong>.<ul>
+<li>Aquí pots (opcionalment) configurar un munt de coses: un usuari per defecte, una contrasenya, la teva clau SSH, o la configuració de xarxa.</li>
+<li><strong>Per al teu cas (només regenerar IDs)</strong>: No necessites tocar gairebé res. Simplement assegura't que la configuració de xarxa (pestanya <code>IP Config</code>) estigui en <strong>DHCP</strong>, o deixa-la com està. El simple fet de tenir el <em>drive</em> farà que <code>cloud-init</code> s'executi i regeneri els IDs.</li>
+</ul>
+</li>
+</ol>
+<h3 id="123-fase-3-convertir-a-plantilla-i-clonar">1.2.3. Fase 3: Convertir a Plantilla i Clonar</h3>
+<p>Aquest és el flux de treball final.</p>
+<ol>
+<li><strong>Fes clic dret</strong> sobre la VM preparada (amb <code>cloud-init</code> net i el <code>Cloud-Init Drive</code> afegit) i selecciona <strong><code>Convertir en plantilla</code></strong>.</li>
+<li><strong>!Llest!</strong> Ara, cada vegada que clonis aquesta plantilla (ja sigui un clon complet o un <strong>clon enllaçat</strong>), ocorrerà el següent:<ol>
+<li>Proxmox crea la nova VM.</li>
+<li>La VM arranca per primera vegada.</li>
+<li>El servei <code>cloud-init</code> dins de la VM es desperta.</li>
+<li>Detecta el <code>Cloud-Init Drive</code> i veu que és el "primer arrencada".</li>
+<li>Automàticament <strong>genera un nou <code>machine-id</code></strong> únic.</li>
+<li>Automàticament <strong>genera noves claus de host SSH</strong> úniques.</li>
+<li>El client DHCP usa el <em>nou</em> <code>machine-id</code> per demanar una IP, i el servidor DHCP li assigna una IP única.</li>
+</ol>
+</li>
+</ol>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Creació d'entorns aïllats amb Proxmox VE by Joan Gerard Camarena es troba sota llicència CC BY-NC-SA 4.0 - <a href="#__consent">Canvia la configuració de les cookies</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="mailto:jg.camarenaestruch@edu.gva.es" target="_blank" rel="noopener" title="Contacte" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M536.4-26.3c9.8-3.5 20.6-1 28 6.3s9.8 18.2 6.3 28l-178 496.9c-5 13.9-18.1 23.1-32.8 23.1-14.2 0-27-8.6-32.3-21.7l-64.2-158c-4.5-11-2.5-23.6 5.2-32.6l94.5-112.4c5.1-6.1 4.7-15-.9-20.6s-14.6-6-20.6-.9l-112.4 94.3c-9.1 7.6-21.6 9.6-32.6 5.2L38.1 216.8c-13.1-5.3-21.7-18.1-21.7-32.3 0-14.7 9.2-27.8 23.1-32.8z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+      <div class="md-consent" data-md-component="consent" id="__consent" hidden>
+        <div class="md-consent__overlay"></div>
+        <aside class="md-consent__inner">
+          <form class="md-consent__form md-grid md-typeset" name="consent">
+            
+
+
+  
+
+
+<h4>Consentiment de Cookies</h4>
+<p>Utilitzem cookies per reconèixer les vostres visites i preferències repetides, així com per mesurar l'eficàcia de la nostra documentació i si els usuaris troben el que estan cercant. Amb el vostre consentiment, ens esteu ajudant a millorar la nostra documentació.</p>
+<input class="md-toggle" type="checkbox" id="__settings" >
+<div class="md-consent__settings">
+  <ul class="task-list">
+    
+    
+      
+        
+  
+  
+    
+    
+  
+  <li class="task-list-item">
+    <label class="task-list-control">
+      <input type="checkbox" name="analytics" checked>
+      <span class="task-list-indicator"></span>
+      Google Analytics
+    </label>
+  </li>
+
+      
+    
+    
+      
+    
+    
+  </ul>
+</div>
+<div class="md-consent__controls">
+  
+    
+      <button class="md-button md-button--primary">Accepta</button>
+    
+    
+    
+  
+    
+    
+    
+      <label class="md-button" for="__settings">Gestiona la configuració</label>
+    
+  
+</div>
+          </form>
+        </aside>
+      </div>
+      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","content.code.annotate","content.code.annotate"],"search":"../assets/javascripts/workers/search.e2d2d235.min.js","tags":null,"translations":{"clipboard.copied":"Copiat al porta-retalls","clipboard.copy":"Còpia al porta-retalls","search.result.more.one":"1 més en aquesta pàgina","search.result.more.other":"# més en aquesta pàgina","search.result.none":"Cap document coincideix","search.result.one":"1 document coincident","search.result.other":"# documents coincidents","search.result.placeholder":"Escriu per a començar a cercar","search.result.term.missing":"Desaparegut","select.version":"Selecciona la versió"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.c2b142ea.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

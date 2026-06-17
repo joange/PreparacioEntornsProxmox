@@ -1,0 +1,95 @@
+iptables -F
+iptables -X
+iptables -P INPUT DROP
+iptables -P OUTPUT DROP
+iptables -P FORWARD DROP
+iptables -A INPUT -i lo -j ACCEPT
+iptables -A OUTPUT -o lo -j ACCEPT
+iptables -A OUTPUT -p udp --dport 53 -j ACCEPT
+iptables -A OUTPUT -p tcp --dport 53 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 104.16.175.226 --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 104.16.175.226 --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 13.224.83.113 --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 13.224.83.113 --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 195.77.20.51 --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 195.77.20.51 --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 13.224.83.41 --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 13.224.83.41 --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 18.154.48.15 --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 18.154.48.15 --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 185.199.111.153 --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 185.199.111.153 --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 18.154.48.19 --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 18.154.48.19 --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 18.154.48.24 --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 18.154.48.24 --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 104.16.133.229 --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 104.16.133.229 --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 195.77.20.168 --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 195.77.20.168 --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 142.251.37.234 --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 142.251.37.234 --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 104.18.18.12 --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 104.18.18.12 --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 172.67.70.181 --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 172.67.70.181 --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 104.18.19.12 --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 104.18.19.12 --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 104.26.4.216 --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 104.26.4.216 --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 185.199.108.153 --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 185.199.108.153 --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 18.154.48.98 --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 18.154.48.98 --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 104.26.5.216 --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 104.26.5.216 --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 13.224.83.27 --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 13.224.83.27 --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 104.16.174.226 --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 104.16.174.226 --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 104.16.132.229 --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 104.16.132.229 --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 185.199.110.153 --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 185.199.110.153 --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 142.250.184.163 --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 142.250.184.163 --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 185.199.109.153 --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 185.199.109.153 --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 195.77.20.100 --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 195.77.20.100 --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 142.250.200.104 --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 142.250.200.104 --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 2.19.220.98 --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 2.19.220.98 --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 13.224.83.19 --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d 13.224.83.19 --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d aules.edu.gva.es --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d aules.edu.gva.es --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d portal.edu.gva.es --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d portal.edu.gva.es --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d matomo.gva.es --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d matomo.gva.es --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d fonts.googleapis.com --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d fonts.googleapis.com --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d fonts.gstatic.com --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d fonts.gstatic.com --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d prg-eljust.github.io --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d prg-eljust.github.io --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d cdn.jsdelivr.net --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d cdn.jsdelivr.net --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d www.googletagmanager.com --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d www.googletagmanager.com --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d download.oracle.com --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d download.oracle.com --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d download-cdn.jetbrains.com --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d download-cdn.jetbrains.com --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d download.jetbrains.com --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d download.jetbrains.com --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d repo1.maven.org --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d repo1.maven.org --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d mvnrepository.com --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d mvnrepository.com --dport 443 -j ACCEPT
+iptables -A OUTPUT -p tcp -d cdn.cloudfare.com --dport 80 -j ACCEPT
+iptables -A OUTPUT -p tcp -d cdn.cloudfare.com --dport 443 -j ACCEPT
+iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+iptables -A OUTPUT -j LOG --log-prefix BLOQUEJAT-FW:  --log-level 4

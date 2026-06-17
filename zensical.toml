@@ -1,0 +1,111 @@
+# Configuració general del lloc
+site_name = "Creació d'entorns aïllats amb Proxmox VE"
+site_description = "Guia pas a pas per a la creació d'entorns Proxmox VE. Aquests entorns permeten la realització d'examnes i pràctiques de manera aïllada de l'exterior lliure de assistents d'IA."
+site_author = "Joan Gerard Camarena"
+docs_dir = "docs"
+site_dir = "site"
+copyright = "Creació d'entorns aïllats amb Proxmox VE by Joan Gerard Camarena es troba sota llicència CC BY-NC-SA 4.0 - <a href=\"#__consent\">Canvia la configuració de les cookies</a>"
+
+# Configuració del tema
+[theme]
+name = "material"
+logo = "img/logojaume.png"
+favicon = "img/logojaume.png"
+language = "ca"
+features = [
+    "content.code.copy",
+    "content.code.annotate"
+]
+
+[[theme.palette]]
+scheme = "default"
+primary = "grey"
+[theme.palette.toggle]
+icon = "material/brightness-7"
+name = "Mode oscur"
+
+[[theme.palette]]
+scheme = "slate"
+primary = "blue grey"
+[theme.palette.toggle]
+icon = "material/brightness-4"
+name = "Mode clar"
+
+# Navegació
+[[nav]]
+"01 Objectiu del treball" = "0_objectiu.md"
+[[nav]]
+"02 Instal·lació de la màquina virtual base" = "1_vm.md"
+[[nav]]
+"03 Identificaciíon de màquina única (machine-id)" = "2_machine_id.md"
+[[nav]]
+"04 Automatització de la creació d'usuaris i assignació de permisos" = "3_automatitzacio.md"
+[[nav]]
+"05 Tallafoc amb pfSense" = "4_pfsense.md"
+[[nav]]
+"06 Tallafoc amb iptables" = "5_iptables.md"
+
+# Extensions de Markdown
+[markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+
+[markdown_extensions."pymdownx.details"]
+[markdown_extensions."pymdownx.superfences"]
+[markdown_extensions."pymdownx.caret"]
+[markdown_extensions."pymdownx.mark"]
+[markdown_extensions."pymdownx.tilde"]
+[markdown_extensions."pymdownx.blocks.caption"]
+[markdown_extensions."pymdownx.tabbed"]
+alternate_style = true
+
+[markdown_extensions."pymdownx.arithmatex"]
+generic = true
+
+[markdown_extensions."pymdownx.emoji"]
+emoji_index = "material.extensions.emoji.twemoji"
+emoji_generator = "material.extensions.emoji.to_svg"
+
+[markdown_extensions."pymdownx.highlight"]
+linenums = true
+anchor_linenums = true
+auto_title = true
+
+# Scripts i Estils extra
+extra_javascript = [
+    "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+]
+extra_css = [
+    "css/custom.css"
+]
+
+# Configuració extra i Social
+[extra]
+[[extra.social]]
+icon = "fontawesome/solid/paper-plane"
+link = "mailto:jg.camarenaestruch@edu.gva.es"
+name = "Contacte"
+
+[extra.analytics]
+provider = "google"
+property = "G-GJ8MB56SLW"
+
+[extra.consent]
+title = "Consentiment de Cookies"
+description = "Utilitzem cookies per reconèixer les vosres visites i preferències repetides..."
+
+# Plugins
+[plugins]
+search = {}
+social = {}
+
+[plugins."to-pdf"]
+enabled_if_env = "ENABLE_PDF_EXPORT"
+output_path = "pdf/prg.pdf"
+toc_level = 3
+toc_title = "Continguts"
+cover_title = "Apunts de Programació 1r DAM"
+cover_subtitle = "Abdó Garcia, Paco Galera i Joan Gerard Camarena"
+verbose = true
+cover_logo = "https://commons.wikimedia.org/wiki/File:Octicons-mark-github.svg"

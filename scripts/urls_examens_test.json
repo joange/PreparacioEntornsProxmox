@@ -1,0 +1,16 @@
+[
+  {
+    "name": "JOANGE-CAMARENA-ESTRUC",
+    "VMID": 1001,
+    "vm_name": "EXAMEN-GUSTAVO-VALENTIN-ARREGUI",
+    "url": "https://172.29.34.246:8006/?console=kvm&novnc=1&vmid=1001&vmname=EXAMEN_&node=eljust3&resize=on",
+    "email": "joangerard@gmail.com"
+  },
+  {
+    "name": "JOANGE-CAMARENA-ESTRUC2",
+    "VMID": 1002,
+    "vm_name": "EXAMEN-ESTEBAN-BELLVER-GARCIA-ESPANA",
+    "url": "https://172.29.34.246:8006/?console=kvm&novnc=1&vmid=1002&vmname=EXAMEN_&node=eljust3&resize=on",
+    "email": "jgcamarena@ieseljust.com"
+  }
+]
