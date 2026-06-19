@@ -1,6 +1,6 @@
 
 <!doctype html>
-<html lang="ca" class="no-js">
+<html lang="en" class="no-js">
   <head>
     
       <meta charset="utf-8">
@@ -22,8 +22,8 @@
         
       
       
-      <link rel="icon" href="../img/logojaume.png">
-      <meta name="generator" content="zensical-0.0.28">
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.0.18">
     
     
       
@@ -34,7 +34,7 @@
       
         
       
-      <link rel="stylesheet" href="../assets/stylesheets/modern/main.6f2fbb28.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.d4922b3c.min.css">
       
         
           
@@ -58,21 +58,9 @@
       
     
     
-      <link rel="stylesheet" href="../css/custom.css">
-    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,a=__md_scope)=>JSON.parse(t.getItem(a.pathname+"."+e)),__md_set=(e,t,a=localStorage,_=__md_scope)=>{try{a.setItem(_.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
-  
-
-
-  
-  
-
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-GJ8MB56SLW"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-GJ8MB56SLW",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-GJ8MB56SLW",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
-  
-    <script>if("undefined"!=typeof __md_analytics){var consent=__md_get("__consent");consent&&consent.analytics&&__md_analytics()}</script>
-  
 
     
     
@@ -86,17 +74,17 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="grey" data-md-color-accent="indigo">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer" aria-label="Navegació"></label>
+    <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
       
         
-        <a href="#1-no-funciona-dhcp-als-clons-de-les-maquines-virtuals" class="md-skip">
-          Salta el contingut
+        <a href="#1-el-problema-del-dhcp-als-clons-de-les-maquines-virtuals" class="md-skip">
+          Skip to content
         </a>
       
     </div>
@@ -110,13 +98,14 @@
   
 
 <header class="md-header md-header--shadow" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Capçalera">
-    <a href="./.." title="Creació d&#x27;entorns aïllats amb Proxmox VE" class="md-header__button md-logo" aria-label="Creació d'entorns aïllats amb Proxmox VE" data-md-component="logo">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Creació d&#x27;entorns aïllats amb Proxmox VE" class="md-header__button md-logo" aria-label="Creació d'entorns aïllats amb Proxmox VE" data-md-component="logo">
       
-  <img src="../img/logojaume.png" alt="Creació d'entorns aïllats amb Proxmox VE">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
 
     </a>
-    <label class="md-header__button md-icon" for="__drawer" aria-label="Navegació">
+    <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
     </label>
@@ -143,20 +132,20 @@
     
     
     
-    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="grey" data-md-color-accent="indigo"  aria-label="Mode oscur"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
-      <label class="md-header__button md-icon" title="Mode oscur" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </label>
     
   
     
     
     
-    <input class="md-option" data-md-color-media="none" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="indigo"  aria-label="Mode clar"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
-      <label class="md-header__button md-icon" title="Mode clar" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
       </label>
     
   
@@ -170,13 +159,13 @@
     
       
       
-        <label class="md-header__button md-icon" for="__search" aria-label="Cerca">
+        <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog" aria-label="Cerca">
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
   <button type="button" class="md-search__button">
-    Cerca
+    Search
   </button>
 </div>
       
@@ -207,17 +196,45 @@
 
 
 
-<nav class="md-nav md-nav--primary" aria-label="Navegació" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="./.." title="Creació d&#x27;entorns aïllats amb Proxmox VE" class="md-nav__button md-logo" aria-label="Creació d'entorns aïllats amb Proxmox VE" data-md-component="logo">
+    <a href=".." title="Creació d&#x27;entorns aïllats amb Proxmox VE" class="md-nav__button md-logo" aria-label="Creació d'entorns aïllats amb Proxmox VE" data-md-component="logo">
       
-  <img src="../img/logojaume.png" alt="Creació d'entorns aïllats amb Proxmox VE">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
 
     </a>
     Creació d'entorns aïllats amb Proxmox VE
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestió de màquines virtuals amb Proxmox VE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
     
       
       
@@ -233,7 +250,7 @@
   <span class="md-ellipsis">
     
   
-    01 Objectiu del treball
+    Objectiu del treball
   
 
     
@@ -260,7 +277,7 @@
   <span class="md-ellipsis">
     
   
-    02 Instal·lació de la màquina virtual base
+    Màquina Virtual Base
   
 
     
@@ -296,7 +313,7 @@
   <span class="md-ellipsis">
     
   
-    03 Identificaciíon de màquina única (machine-id)
+    Identificador de la màquina (machine-id)
   
 
     
@@ -307,14 +324,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="././" class="md-nav__link md-nav__link--active">
+      <a href="./" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    03 Identificaciíon de màquina única (machine-id)
+    Identificador de la màquina (machine-id)
   
 
     
@@ -327,7 +344,7 @@
         
 
 
-<nav class="md-nav md-nav--secondary" aria-label="Taula de continguts">
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -336,15 +353,15 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Taula de continguts
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#11-problema-tobat" class="md-nav__link">
+  <a href="#11-problema-trobat" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1.1. Problema tobat
+        1.1. Problema trobat
       
     </span>
   </a>
@@ -423,7 +440,7 @@
   <span class="md-ellipsis">
     
   
-    04 Automatització de la creació d'usuaris i assignació de permisos
+    Automatització del procés de clonació
   
 
     
@@ -450,7 +467,7 @@
   <span class="md-ellipsis">
     
   
-    05 Tallafoc amb pfSense
+    pfSense
   
 
     
@@ -477,7 +494,34 @@
   <span class="md-ellipsis">
     
   
-    06 Tallafoc amb iptables
+    IPTables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regles_firewall/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anàlisi de les regles del tallafoc
   
 
     
@@ -504,7 +548,7 @@
                     
 
 
-<nav class="md-nav md-nav--secondary" aria-label="Taula de continguts">
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -513,15 +557,15 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Taula de continguts
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#11-problema-tobat" class="md-nav__link">
+  <a href="#11-problema-trobat" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1.1. Problema tobat
+        1.1. Problema trobat
       
     </span>
   </a>
@@ -593,29 +637,25 @@
                 
                   
 
-<h1 id="1-no-funciona-dhcp-als-clons-de-les-maquines-virtuals">1. No funciona DHCP als clons de les màquines virtuals !!!</h1>
-<h2 id="11-problema-tobat">1.1. Problema tobat</h2>
+<h1 id="1-el-problema-del-dhcp-als-clons-de-les-maquines-virtuals">1. El problema del DHCP als clons de les màquines virtuals</h1>
+<h2 id="11-problema-trobat">1.1. Problema trobat</h2>
 <p>Si arranquem els clons, ens trobarem una sorpresa desagradable: No obtenen adreça IP via DHCP o pitjor encara , l'adreça IP que obtenen és la mateixa per a totes les màquines virtuals.</p>
 <p>Tot i que al procés de clonació canvia l'adreça MAC de la targeta de xarxa, i habitualment pensem que el servidor DHCP assignarà una adreça diferent, això no sempre és així. Alguns servidors DHCP poden associar l'adreça MAC amb una adreça IP específica. El problema és que en la petició DHCP (DHCP_REQUEST) la màquina virtual envia el seu <strong>machine-id</strong> (identificador únic de la màquina) i si aquest és el mateix en totes les màquines, el servidor DHCP pot interpretar que són la mateixa màquina i assignar-los la mateixa adreça IP.</p>
 <p>Com podràs observar, el fitxer <code>/etc/machine-id</code> conté un identificador únic per a cada màquina. Aquest identificador és generat durant la instal·lació del sistema operatiu i és utilitzat per diverses aplicacions i serveis per identificar de manera única la màquina.</p>
 <p>L'objectiu és canviar aquest identificador en cada clon de la màquina virtual per assegurar que cada una tingui un <strong>machine-id</strong> únic. Podriem entrar en cada maquina virtual i executar la comanda següent per generar un nou <strong>machine-id</strong>:</p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Bash</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
-<span class="normal"><a href="#__codelineno-0-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>sudo<span class="w"> </span>rm<span class="w"> </span>/etc/machine-id
-<a id="__codelineno-0-2" name="__codelineno-0-2"></a>sudo<span class="w"> </span>systemd-machine-id-setup
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>rm<span class="w"> </span>/etc/machine-id
+sudo<span class="w"> </span>systemd-machine-id-setup
+</code></pre></div>
 <p>També podriem esborrar-lo directament (escriure zeros) i reiniciar la màquina virtual per regenera-lo:</p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Bash</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
-<span class="normal"><a href="#__codelineno-1-2">2</a></span>
-<span class="normal"><a href="#__codelineno-1-3">3</a></span>
-<span class="normal"><a href="#__codelineno-1-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a>sudo<span class="w"> </span>truncate<span class="w"> </span>-s<span class="w"> </span><span class="m">0</span><span class="w"> </span>/etc/machine-id
-<a id="__codelineno-1-2" name="__codelineno-1-2"></a>sudo<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>/var/lib/dbus/machine-id
-<a id="__codelineno-1-3" name="__codelineno-1-3"></a>sudo<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>/etc/ssh/ssh_host_*
-<a id="__codelineno-1-4" name="__codelineno-1-4"></a>sudo<span class="w"> </span>reboot
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>truncate<span class="w"> </span>-s<span class="w"> </span><span class="m">0</span><span class="w"> </span>/etc/machine-id
+sudo<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>/var/lib/dbus/machine-id
+sudo<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>/etc/ssh/ssh_host_*
+sudo<span class="w"> </span>reboot
+</code></pre></div>
 <p>Però això és poc pràctic si tenim moltes màquines virtuals. Per això, podem automatitzar aquest procés utilitzant un script que s'executi en el primer arrencada de la màquina virtual clonada.</p>
 <h2 id="12-automatitzacio-del-canvi-de-machine-id-amb-cloud-init">1.2. Automatització del canvi de machine-id amb <code>cloud-init</code></h2>
 <p>Podem utilitzar <strong>cloud-init</strong> per automatitzar el procés de canvi del <strong>machine-id</strong> en el primer arrencada de la màquina virtual clonada. Cloud-init és una eina que permet la configuració automàtica de màquines virtuals durant el seu primer arrencada. Aquesta és la forma "professional" i estàndard de la indústria per gestionar la personalització de VMs (no només en Proxmox, sinó també en AWS, Azure, Google Cloud, etc.). Resol automàticament el problema del <code>machine-id</code> i les claus SSH en cada clon.</p>
-<p>En lugar de limpiar manualmente los IDs <em>después</em> de clonar (reactivo), <code>cloud-init</code> prepara la plantilla para que <strong>genere nuevos IDs automáticamente</strong> en el <em>primer arranque</em> de cada clon (proactivo).</p>
+<p>En lloc de netejar manualment els IDs <em>després</em> de clonar (reactiu), <code>cloud-init</code> prepara la plantilla perquè <strong>genere nous IDs automàticament</strong> en el <em>primer arrencada</em> de cada clon (proactiu).</p>
 <p>El procés té 3 fases:</p>
 <ol>
 <li><strong>Fase 1:</strong> Instal·lar i netejar <code>cloud-init</code> dins de la VM plantilla.</li>
@@ -631,29 +671,26 @@
 </li>
 <li>
 <p><strong>Instal·la <code>cloud-init</code></strong> (si no ho està ja, moltes "cloud images" d'Ubuntu ja la porten):</p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Bash</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
-<span class="normal"><a href="#__codelineno-2-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
-<a id="__codelineno-2-2" name="__codelineno-2-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>cloud-init
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>cloud-init
+</code></pre></div>
 </li>
 <li>
 <p>Neteja la plantilla perquè no quedi rastre de la configuració actual. <code>cloud-init</code> té una comanda específica per a això.</p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Bash</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span>
-<span class="normal"><a href="#__codelineno-3-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="c1"># Aquesta comanda esborra logs, el machine-id, claus SSH, etc.</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2"></a>sudo<span class="w"> </span>cloud-init<span class="w"> </span>clean<span class="w"> </span>--logs<span class="w"> </span>--seed
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># Aquesta comanda esborra logs, el machine-id, claus SSH, etc.</span>
+sudo<span class="w"> </span>cloud-init<span class="w"> </span>clean<span class="w"> </span>--logs<span class="w"> </span>--seed
+</code></pre></div>
 </li>
 <li>
 <p>Com a doble verificació (encara que <code>cloud-init clean</code> hauria de fer-ho), buida el <code>machine-id</code> manualment.</p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Bash</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span>
-<span class="normal"><a href="#__codelineno-4-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a>sudo<span class="w"> </span>truncate<span class="w"> </span>-s<span class="w"> </span><span class="m">0</span><span class="w"> </span>/etc/machine-id
-<a id="__codelineno-4-2" name="__codelineno-4-2"></a>sudo<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>/var/lib/dbus/machine-id
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>truncate<span class="w"> </span>-s<span class="w"> </span><span class="m">0</span><span class="w"> </span>/etc/machine-id
+sudo<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>/var/lib/dbus/machine-id
+</code></pre></div>
 </li>
 <li>
 <p><strong>Apaga la VM</strong> des de dins:</p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Bash</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a>sudo<span class="w"> </span>shutdown<span class="w"> </span>now
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>shutdown<span class="w"> </span>now
+</code></pre></div>
 </li>
 </ol>
 <p>La teva plantilla ja està "neta" a nivell de sistema operatiu.</p>
@@ -702,8 +739,6 @@
 
 
 
-  
-
 
 
 
@@ -735,19 +770,6 @@
   
 </div>
       
-        
-<div class="md-social">
-  
-    
-    
-    
-    
-    <a href="mailto:jg.camarenaestruch@edu.gva.es" target="_blank" rel="noopener" title="Contacte" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M536.4-26.3c9.8-3.5 20.6-1 28 6.3s9.8 18.2 6.3 28l-178 496.9c-5 13.9-18.1 23.1-32.8 23.1-14.2 0-27-8.6-32.3-21.7l-64.2-158c-4.5-11-2.5-23.6 5.2-32.6l94.5-112.4c5.1-6.1 4.7-15-.9-20.6s-14.6-6-20.6-.9l-112.4 94.3c-9.1 7.6-21.6 9.6-32.6 5.2L38.1 216.8c-13.1-5.3-21.7-18.1-21.7-32.3 0-14.7 9.2-27.8 23.1-32.8z"/></svg>
-    </a>
-  
-</div>
-      
     </div>
   </div>
 </footer>
@@ -758,75 +780,14 @@
     </div>
     
     
-      <div class="md-consent" data-md-component="consent" id="__consent" hidden>
-        <div class="md-consent__overlay"></div>
-        <aside class="md-consent__inner">
-          <form class="md-consent__form md-grid md-typeset" name="consent">
-            
-
-
-  
-
-
-<h4>Consentiment de Cookies</h4>
-<p>Utilitzem cookies per reconèixer les vostres visites i preferències repetides, així com per mesurar l'eficàcia de la nostra documentació i si els usuaris troben el que estan cercant. Amb el vostre consentiment, ens esteu ajudant a millorar la nostra documentació.</p>
-<input class="md-toggle" type="checkbox" id="__settings" >
-<div class="md-consent__settings">
-  <ul class="task-list">
-    
-    
-      
-        
-  
-  
-    
-    
-  
-  <li class="task-list-item">
-    <label class="task-list-control">
-      <input type="checkbox" name="analytics" checked>
-      <span class="task-list-indicator"></span>
-      Google Analytics
-    </label>
-  </li>
-
-      
-    
-    
-      
-    
-    
-  </ul>
-</div>
-<div class="md-consent__controls">
-  
-    
-      <button class="md-button md-button--primary">Accepta</button>
-    
-    
-    
-  
-    
-    
-    
-      <label class="md-button" for="__settings">Gestiona la configuració</label>
-    
-  
-</div>
-          </form>
-        </aside>
-      </div>
-      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
-    
     
       
       
-      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","content.code.annotate","content.code.annotate"],"search":"../assets/javascripts/workers/search.e2d2d235.min.js","tags":null,"translations":{"clipboard.copied":"Copiat al porta-retalls","clipboard.copy":"Còpia al porta-retalls","search.result.more.one":"1 més en aquesta pàgina","search.result.more.other":"# més en aquesta pàgina","search.result.none":"Cap document coincideix","search.result.one":"1 document coincident","search.result.other":"# documents coincidents","search.result.placeholder":"Escriu per a començar a cercar","search.result.term.missing":"Desaparegut","select.version":"Selecciona la versió"},"version":null}</script>
-    
-    
-      <script src="../assets/javascripts/bundle.c2b142ea.min.js"></script>
       
-        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":[],"search":"../assets/javascripts/workers/search.e2d2d235.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.8ffeb9c9.min.js"></script>
       
     
   </body>

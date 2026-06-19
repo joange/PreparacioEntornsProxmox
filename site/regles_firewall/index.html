@@ -1,6 +1,6 @@
 
 <!doctype html>
-<html lang="ca" class="no-js">
+<html lang="en" class="no-js">
   <head>
     
       <meta charset="utf-8">
@@ -13,24 +13,26 @@
       
       
       
+        <link rel="prev" href="../5_iptables/">
       
       
-        
-      
-      
-      <link rel="icon" href="../img/logojaume.png">
-      <meta name="generator" content="zensical-0.0.28">
-    
-    
-      
-        <title>Regles firewall - Creació d'entorns aïllats amb Proxmox VE</title>
-      
-    
-    
       
         
       
-      <link rel="stylesheet" href="../assets/stylesheets/modern/main.6f2fbb28.min.css">
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.0.18">
+    
+    
+      
+        <title>Anàlisi de les regles del tallafoc - Creació d'entorns aïllats amb Proxmox VE</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.d4922b3c.min.css">
       
         
           
@@ -54,21 +56,9 @@
       
     
     
-      <link rel="stylesheet" href="../css/custom.css">
-    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,a=__md_scope)=>JSON.parse(t.getItem(a.pathname+"."+e)),__md_set=(e,t,a=localStorage,_=__md_scope)=>{try{a.setItem(_.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
-  
-
-
-  
-  
-
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-GJ8MB56SLW"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-GJ8MB56SLW",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-GJ8MB56SLW",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
-  
-    <script>if("undefined"!=typeof __md_analytics){var consent=__md_get("__consent");consent&&consent.analytics&&__md_analytics()}</script>
-  
 
     
     
@@ -82,17 +72,17 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="grey" data-md-color-accent="indigo">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer" aria-label="Navegació"></label>
+    <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
       
         
-        <a href="#1-limpieza-y-politicas-por-defecto-el-cerrojazo" class="md-skip">
-          Salta el contingut
+        <a href="#1-neteja-i-politiques-per-defecte-el-tancament" class="md-skip">
+          Skip to content
         </a>
       
     </div>
@@ -106,13 +96,14 @@
   
 
 <header class="md-header md-header--shadow" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Capçalera">
-    <a href="./.." title="Creació d&#x27;entorns aïllats amb Proxmox VE" class="md-header__button md-logo" aria-label="Creació d'entorns aïllats amb Proxmox VE" data-md-component="logo">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Creació d&#x27;entorns aïllats amb Proxmox VE" class="md-header__button md-logo" aria-label="Creació d'entorns aïllats amb Proxmox VE" data-md-component="logo">
       
-  <img src="../img/logojaume.png" alt="Creació d'entorns aïllats amb Proxmox VE">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
 
     </a>
-    <label class="md-header__button md-icon" for="__drawer" aria-label="Navegació">
+    <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
     </label>
@@ -126,7 +117,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Regles firewall
+              Anàlisi de les regles del tallafoc
             
           </span>
         </div>
@@ -139,20 +130,20 @@
     
     
     
-    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="grey" data-md-color-accent="indigo"  aria-label="Mode oscur"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
-      <label class="md-header__button md-icon" title="Mode oscur" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </label>
     
   
     
     
     
-    <input class="md-option" data-md-color-media="none" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="indigo"  aria-label="Mode clar"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
-      <label class="md-header__button md-icon" title="Mode clar" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
       </label>
     
   
@@ -166,13 +157,13 @@
     
       
       
-        <label class="md-header__button md-icon" for="__search" aria-label="Cerca">
+        <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog" aria-label="Cerca">
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
   <button type="button" class="md-search__button">
-    Cerca
+    Search
   </button>
 </div>
       
@@ -203,17 +194,45 @@
 
 
 
-<nav class="md-nav md-nav--primary" aria-label="Navegació" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="./.." title="Creació d&#x27;entorns aïllats amb Proxmox VE" class="md-nav__button md-logo" aria-label="Creació d'entorns aïllats amb Proxmox VE" data-md-component="logo">
+    <a href=".." title="Creació d&#x27;entorns aïllats amb Proxmox VE" class="md-nav__button md-logo" aria-label="Creació d'entorns aïllats amb Proxmox VE" data-md-component="logo">
       
-  <img src="../img/logojaume.png" alt="Creació d'entorns aïllats amb Proxmox VE">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
 
     </a>
     Creació d'entorns aïllats amb Proxmox VE
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestió de màquines virtuals amb Proxmox VE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
     
       
       
@@ -229,7 +248,7 @@
   <span class="md-ellipsis">
     
   
-    01 Objectiu del treball
+    Objectiu del treball
   
 
     
@@ -256,7 +275,7 @@
   <span class="md-ellipsis">
     
   
-    02 Instal·lació de la màquina virtual base
+    Màquina Virtual Base
   
 
     
@@ -283,7 +302,7 @@
   <span class="md-ellipsis">
     
   
-    03 Identificaciíon de màquina única (machine-id)
+    Identificador de la màquina (machine-id)
   
 
     
@@ -310,7 +329,7 @@
   <span class="md-ellipsis">
     
   
-    04 Automatització de la creació d'usuaris i assignació de permisos
+    Automatització del procés de clonació
   
 
     
@@ -337,7 +356,7 @@
   <span class="md-ellipsis">
     
   
-    05 Tallafoc amb pfSense
+    pfSense
   
 
     
@@ -364,7 +383,7 @@
   <span class="md-ellipsis">
     
   
-    06 Tallafoc amb iptables
+    IPTables
   
 
     
@@ -373,6 +392,154 @@
   
 
       </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anàlisi de les regles del tallafoc
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anàlisi de les regles del tallafoc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-neteja-i-politiques-per-defecte-el-tancament" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Neteja i polítiques per defecte (El "Tancament")
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-habilitar-el-trafic-local-loopback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Habilitar el tràfic local (Loopback)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-habilitar-la-resolucio-de-noms-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Habilitar la resolució de noms (DNS)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-la-llista-blanca-de-sortida-webs-permeses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. La "Llista Blanca" de sortida (webs permeses)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-permetre-el-trafic-de-retorn-la-regla-vital" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Permetre el tràfic de retorn (La regla vital)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-registre-de-blocatges-logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Registre de blocatges (Logging)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conclusio-del-proposit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conclusió del propòsit
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
     </li>
   
 
@@ -391,22 +558,22 @@
                     
 
 
-<nav class="md-nav md-nav--secondary" aria-label="Taula de continguts">
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Taula de continguts
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-limpieza-y-politicas-por-defecto-el-cerrojazo" class="md-nav__link">
+  <a href="#1-neteja-i-politiques-per-defecte-el-tancament" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Limpieza y Políticas por Defecto (El "Cerrojazo")
+        1. Neteja i polítiques per defecte (El "Tancament")
       
     </span>
   </a>
@@ -414,10 +581,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-habilitar-el-trafico-local-loopback" class="md-nav__link">
+  <a href="#2-habilitar-el-trafic-local-loopback" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Habilitar el tráfico local (Loopback)
+        2. Habilitar el tràfic local (Loopback)
       
     </span>
   </a>
@@ -425,10 +592,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-habilitar-la-resolucion-de-nombres-dns" class="md-nav__link">
+  <a href="#3-habilitar-la-resolucio-de-noms-dns" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Habilitar la resolución de nombres (DNS)
+        3. Habilitar la resolució de noms (DNS)
       
     </span>
   </a>
@@ -436,10 +603,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-la-lista-blanca-de-salida-webs-permitidas" class="md-nav__link">
+  <a href="#4-la-llista-blanca-de-sortida-webs-permeses" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. La "Lista Blanca" de Salida (Webs permitidas)
+        4. La "Llista Blanca" de sortida (webs permeses)
       
     </span>
   </a>
@@ -447,10 +614,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-permitir-el-trafico-de-retorno-la-regla-vital" class="md-nav__link">
+  <a href="#5-permetre-el-trafic-de-retorn-la-regla-vital" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Permitir el tráfico de retorno (La regla vital)
+        5. Permetre el tràfic de retorn (La regla vital)
       
     </span>
   </a>
@@ -458,10 +625,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6-registro-de-bloqueos-logging" class="md-nav__link">
+  <a href="#6-registre-de-blocatges-logging" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6. Registro de Bloqueos (Logging)
+        6. Registre de blocatges (Logging)
       
     </span>
   </a>
@@ -469,10 +636,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#conclusion-del-proposito" class="md-nav__link">
+  <a href="#conclusio-del-proposit" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Conclusión del propósito
+        Conclusió del propòsit
       
     </span>
   </a>
@@ -494,90 +661,82 @@
                 
                   
 
-  <h1 id="__skip">Regles firewall</h1>
+  <h1>Anàlisi de les regles del tallafoc</h1>
 
-<p>Este script de configuración de <strong>iptables</strong> establece un cortafuegos (firewall) muy restrictivo basado en una estrategia de <strong>"Lista Blanca" (Whitelisting)</strong>.</p>
-<p>En resumen: <strong>Bloquea absolutamente todo el tráfico de entrada y salida</strong>, y luego abre permisos específicos solo para ciertos sitios web y servicios necesarios (principalmente relacionados con educación de la Generalitat Valenciana y desarrollo de software Java).</p>
-<p>Aquí tienes el desglose paso a paso:</p>
-<h3 id="1-limpieza-y-politicas-por-defecto-el-cerrojazo">1. Limpieza y Políticas por Defecto (El "Cerrojazo")</h3>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Bash</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
-<span class="normal"><a href="#__codelineno-0-2">2</a></span>
-<span class="normal"><a href="#__codelineno-0-3">3</a></span>
-<span class="normal"><a href="#__codelineno-0-4">4</a></span>
-<span class="normal"><a href="#__codelineno-0-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>iptables<span class="w"> </span>-F
-<a id="__codelineno-0-2" name="__codelineno-0-2"></a>iptables<span class="w"> </span>-X
-<a id="__codelineno-0-3" name="__codelineno-0-3"></a>iptables<span class="w"> </span>-P<span class="w"> </span>INPUT<span class="w"> </span>DROP
-<a id="__codelineno-0-4" name="__codelineno-0-4"></a>iptables<span class="w"> </span>-P<span class="w"> </span>OUTPUT<span class="w"> </span>DROP
-<a id="__codelineno-0-5" name="__codelineno-0-5"></a>iptables<span class="w"> </span>-P<span class="w"> </span>FORWARD<span class="w"> </span>DROP
-</code></pre></div></td></tr></table></div>
+<p>Aquest script de configuració de <strong>iptables</strong> estableix un tallafoc molt restrictiu basat en una estratègia de <strong>"Llista Blanca" (Whitelisting)</strong>.</p>
+<p>En resum: <strong>Bloqueja absolutament tot el tràfic d'entrada i sortida</strong>, i a continuació obre permisos específics només per a certs llocs web i serveis necessaris (principalment relacionats amb educació de la Generalitat Valenciana i desenvolupament de programari Java).</p>
+<p>Ací tens el desglossament pas a pas:</p>
+<h3 id="1-neteja-i-politiques-per-defecte-el-tancament">1. Neteja i polítiques per defecte (El "Tancament")</h3>
+<div class="highlight"><pre><span></span><code>iptables<span class="w"> </span>-F
+iptables<span class="w"> </span>-X
+iptables<span class="w"> </span>-P<span class="w"> </span>INPUT<span class="w"> </span>DROP
+iptables<span class="w"> </span>-P<span class="w"> </span>OUTPUT<span class="w"> </span>DROP
+iptables<span class="w"> </span>-P<span class="w"> </span>FORWARD<span class="w"> </span>DROP
+</code></pre></div>
 <ul>
-<li><strong>Limpieza (<code>-F</code>, <code>-X</code>):</strong> Borra todas las reglas anteriores y cadenas personalizadas. Empieza desde cero.</li>
-<li><strong>Políticas (<code>-P ... DROP</code>):</strong> Cambia el comportamiento por defecto. Si un paquete de red no cumple ninguna regla específica de las que vienen después, <strong>se elimina (DROP)</strong>.<ul>
-<li>Nadie puede entrar (<code>INPUT</code>).</li>
-<li>El servidor no puede salir a internet (<code>OUTPUT</code>).</li>
-<li>El servidor no puede reenviar tráfico (<code>FORWARD</code>).</li>
+<li><strong>Neteja (<code>-F</code>, <code>-X</code>):</strong> Esborra totes les regles anteriors i cadenes personalitzades. Comença des de zero.</li>
+<li><strong>Polítiques (<code>-P ... DROP</code>):</strong> Canvia el comportament per defecte. Si un paquet de xarxa no compleix cap regla específica de les que venen a continuació, <strong>s'elimina (DROP)</strong>.<ul>
+<li>Ningú pot entrar (<code>INPUT</code>).</li>
+<li>El servidor no pot sortir a internet (<code>OUTPUT</code>).</li>
+<li>El servidor no pot reenviar tràfic (<code>FORWARD</code>).</li>
 </ul>
 </li>
 </ul>
-<h3 id="2-habilitar-el-trafico-local-loopback">2. Habilitar el tráfico local (Loopback)</h3>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Bash</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
-<span class="normal"><a href="#__codelineno-1-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a>iptables<span class="w"> </span>-A<span class="w"> </span>INPUT<span class="w"> </span>-i<span class="w"> </span>lo<span class="w"> </span>-j<span class="w"> </span>ACCEPT
-<a id="__codelineno-1-2" name="__codelineno-1-2"></a>iptables<span class="w"> </span>-A<span class="w"> </span>OUTPUT<span class="w"> </span>-o<span class="w"> </span>lo<span class="w"> </span>-j<span class="w"> </span>ACCEPT
-</code></pre></div></td></tr></table></div>
+<h3 id="2-habilitar-el-trafic-local-loopback">2. Habilitar el tràfic local (Loopback)</h3>
+<div class="highlight"><pre><span></span><code>iptables<span class="w"> </span>-A<span class="w"> </span>INPUT<span class="w"> </span>-i<span class="w"> </span>lo<span class="w"> </span>-j<span class="w"> </span>ACCEPT
+iptables<span class="w"> </span>-A<span class="w"> </span>OUTPUT<span class="w"> </span>-o<span class="w"> </span>lo<span class="w"> </span>-j<span class="w"> </span>ACCEPT
+</code></pre></div>
 <ul>
-<li>Permite que el ordenador hable consigo mismo (interfaz <code>lo</code> o localhost). Esto es crucial para que funcionen los procesos del sistema operativo.</li>
+<li>Permet que l'ordinador parle amb si mateix (interfície <code>lo</code> o localhost). Això és crucial per al funcionament dels processos del sistema operatiu.</li>
 </ul>
-<h3 id="3-habilitar-la-resolucion-de-nombres-dns">3. Habilitar la resolución de nombres (DNS)</h3>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Bash</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
-<span class="normal"><a href="#__codelineno-2-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>iptables<span class="w"> </span>-A<span class="w"> </span>OUTPUT<span class="w"> </span>-p<span class="w"> </span>udp<span class="w"> </span>--dport<span class="w"> </span><span class="m">53</span><span class="w"> </span>-j<span class="w"> </span>ACCEPT
-<a id="__codelineno-2-2" name="__codelineno-2-2"></a>iptables<span class="w"> </span>-A<span class="w"> </span>OUTPUT<span class="w"> </span>-p<span class="w"> </span>tcp<span class="w"> </span>--dport<span class="w"> </span><span class="m">53</span><span class="w"> </span>-j<span class="w"> </span>ACCEPT
-</code></pre></div></td></tr></table></div>
+<h3 id="3-habilitar-la-resolucio-de-noms-dns">3. Habilitar la resolució de noms (DNS)</h3>
+<div class="highlight"><pre><span></span><code>iptables<span class="w"> </span>-A<span class="w"> </span>OUTPUT<span class="w"> </span>-p<span class="w"> </span>udp<span class="w"> </span>--dport<span class="w"> </span><span class="m">53</span><span class="w"> </span>-j<span class="w"> </span>ACCEPT
+iptables<span class="w"> </span>-A<span class="w"> </span>OUTPUT<span class="w"> </span>-p<span class="w"> </span>tcp<span class="w"> </span>--dport<span class="w"> </span><span class="m">53</span><span class="w"> </span>-j<span class="w"> </span>ACCEPT
+</code></pre></div>
 <ul>
-<li>Permite salir hacia el puerto <strong>53</strong> (DNS). Sin esto, el servidor no podría traducir nombres como <code>google.com</code> a direcciones IP.</li>
+<li>Permet sortir cap al port <strong>53</strong> (DNS). Sense això, el servidor no podria traduir noms com <code>google.com</code> a adreces IP.</li>
 </ul>
-<h3 id="4-la-lista-blanca-de-salida-webs-permitidas">4. La "Lista Blanca" de Salida (Webs permitidas)</h3>
-<p>El bloque gigante de reglas <code>iptables -A OUTPUT ...</code> permite salir a internet a direcciones específicas, pero <strong>solo</strong> para navegación web normal (puerto 80/http) y segura (puerto 443/https).</p>
-<p>Analizando las IPs y dominios, este equipo tiene permiso para conectar con:</p>
+<h3 id="4-la-llista-blanca-de-sortida-webs-permeses">4. La "Llista Blanca" de sortida (webs permeses)</h3>
+<p>El bloc gran de regles <code>iptables -A OUTPUT ...</code> permet sortir a internet a adreces específiques, però <strong>només</strong> per a navegació web normal (port 80/http) i segura (port 443/https).</p>
+<p>Analitzant les IPs i dominis, aquest equip té permís per connectar amb:</p>
 <ul>
 <li><strong>Infraestructura Educativa (GVA):</strong><ul>
-<li><code>aules.edu.gva.es</code>, <code>portal.edu.gva.es</code>, <code>matomo.gva.es</code>: Plataformas educativas y de gestión de la Generalitat Valenciana.</li>
-<li>Varias IPs en el script pertenecen a la infraestructura de la GVA.</li>
+<li><code>aules.edu.gva.es</code>, <code>portal.edu.gva.es</code>, <code>matomo.gva.es</code>: Plataformes educatives i de gestió de la Generalitat Valenciana.</li>
+<li>Diverses IPs de l'script pertanyen a la infraestructura de la GVA.</li>
 </ul>
 </li>
-<li><strong>Herramientas de Desarrollo (Java/Programación):</strong><ul>
-<li><code>download.oracle.com</code>: Descarga de Java.</li>
-<li><code>jetbrains.com</code>: Herramientas como IntelliJ IDEA.</li>
-<li><code>maven.org</code>, <code>mvnrepository.com</code>: Repositorios de librerías de código Java.</li>
-<li><code>prg-eljust.github.io</code>: Probablemente una página de GitHub Pages de un proyecto o asignatura específica.</li>
+<li><strong>Eines de desenvolupament (Java/Programació):</strong><ul>
+<li><code>download.oracle.com</code>: Descàrrega de Java.</li>
+<li><code>jetbrains.com</code>: Eines com IntelliJ IDEA.</li>
+<li><code>maven.org</code>, <code>mvnrepository.com</code>: Repositoris de llibreries de codi Java.</li>
+<li><code>prg-eljust.github.io</code>: Pàgina de GitHub Pages del projecte o assignatura.</li>
 </ul>
 </li>
-<li><strong>Recursos Web Comunes (CDNs y Google):</strong><ul>
-<li><code>fonts.googleapis.com</code>, <code>gstatic.com</code>: Fuentes de Google.</li>
-<li><code>cdn.jsdelivr.net</code>, <code>cdn.cloudfare.com</code>: Servidores para cargar librerías JavaScript/CSS rápidas.</li>
+<li><strong>Recursos web comuns (CDNs i Google):</strong><ul>
+<li><code>fonts.googleapis.com</code>, <code>gstatic.com</code>: Fonts de Google.</li>
+<li><code>cdn.jsdelivr.net</code>, <code>cdn.cloudflare.com</code>: Servidors per carregar llibreries JavaScript/CSS ràpides.</li>
 <li><code>googletagmanager.com</code>: Analítica web.</li>
 </ul>
 </li>
 </ul>
-<p><strong>Nota técnica:</strong> Al usar nombres de dominio (ej. <code>aules.edu.gva.es</code>) en iptables, el sistema resuelve la IP en el momento de ejecutar el script. Si esa web cambia de IP mañana, la regla dejará de funcionar hasta que recargues el script.</p>
-<h3 id="5-permitir-el-trafico-de-retorno-la-regla-vital">5. Permitir el tráfico de retorno (La regla vital)</h3>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Bash</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>iptables<span class="w"> </span>-A<span class="w"> </span>INPUT<span class="w"> </span>-m<span class="w"> </span>state<span class="w"> </span>--state<span class="w"> </span>ESTABLISHED,RELATED<span class="w"> </span>-j<span class="w"> </span>ACCEPT
-</code></pre></div></td></tr></table></div>
+<p><strong>Nota tècnica:</strong> En usar noms de domini (ex. <code>aules.edu.gva.es</code>) en iptables, el sistema resol la IP en el moment d'executar el script. Si eixa web canvia d'IP demà, la regla deixarà de funcionar fins que recarregues l'script.</p>
+<h3 id="5-permetre-el-trafic-de-retorn-la-regla-vital">5. Permetre el tràfic de retorn (La regla vital)</h3>
+<div class="highlight"><pre><span></span><code>iptables<span class="w"> </span>-A<span class="w"> </span>INPUT<span class="w"> </span>-m<span class="w"> </span>state<span class="w"> </span>--state<span class="w"> </span>ESTABLISHED,RELATED<span class="w"> </span>-j<span class="w"> </span>ACCEPT
+</code></pre></div>
 <ul>
-<li>Esta es la regla más importante de <code>INPUT</code>.</li>
-<li>Aunque la política por defecto es <code>DROP</code> (bloquear entrada), esta regla dice: <em>"Si yo (el servidor) pedí algo hacia afuera (OUTPUT permitido), deja entrar la respuesta"</em>.</li>
-<li>Sin esta línea, el servidor podría enviar peticiones a Google, pero el firewall bloquearía la respuesta de Google al intentar entrar.</li>
+<li>Aquesta és la regla més important de <code>INPUT</code>.</li>
+<li>Encara que la política per defecte és <code>DROP</code> (bloquejar entrada), aquesta regla diu: <em>"Si jo (el servidor) he demanat alguna cosa cap a fora (OUTPUT permès), deixa entrar la resposta"</em>.</li>
+<li>Sense aquesta línia, el servidor podria enviar peticions a Google, però el tallafoc bloquejaría la resposta de Google en intentar entrar.</li>
 </ul>
-<h3 id="6-registro-de-bloqueos-logging">6. Registro de Bloqueos (Logging)</h3>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Bash</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a>iptables<span class="w"> </span>-A<span class="w"> </span>OUTPUT<span class="w"> </span>-j<span class="w"> </span>LOG<span class="w"> </span>--log-prefix<span class="w"> </span>BLOQUEJAT-FW:<span class="w">  </span>--log-level<span class="w"> </span><span class="m">4</span>
-</code></pre></div></td></tr></table></div>
+<h3 id="6-registre-de-blocatges-logging">6. Registre de blocatges (Logging)</h3>
+<div class="highlight"><pre><span></span><code>iptables<span class="w"> </span>-A<span class="w"> </span>OUTPUT<span class="w"> </span>-j<span class="w"> </span>LOG<span class="w"> </span>--log-prefix<span class="w"> </span>BLOQUEJAT-FW:<span class="w">  </span>--log-level<span class="w"> </span><span class="m">4</span>
+</code></pre></div>
 <ul>
-<li>Cualquier paquete de salida que <strong>no</strong> haya coincidido con las reglas anteriores (es decir, tráfico hacia una web no permitida) llegará a esta última línea.</li>
-<li>Antes de ser eliminado por la política por defecto (<code>DROP</code>), se guarda un registro en los logs del sistema (<code>/var/log/syslog</code> o <code>/var/log/messages</code>) con el texto "BLOQUEJAT-FW:". Esto sirve para auditar qué tráfico se está intentando hacer sin permiso.</li>
+<li>Qualsevol paquet de sortida que <strong>no</strong> haja coincidit amb les regles anteriors (és a dir, tràfic cap a una web no permesa) arribarà a aquesta última línia.</li>
+<li>Abans de ser eliminat per la política per defecte (<code>DROP</code>), es guarda un registre als logs del sistema (<code>/var/log/syslog</code> o <code>/var/log/messages</code>) amb el text "BLOQUEJAT-FW:". Això serveix per auditar quin tràfic s'està intentant fer sense permís.</li>
 </ul>
-<h3 id="conclusion-del-proposito">Conclusión del propósito</h3>
-<p>Este script configura un entorno de trabajo seguro, probablemente para un <strong>alumno, aula de informática o servidor de desarrollo en la Comunidad Valenciana</strong>. Está diseñado para permitir descargar herramientas de programación (Java, Maven, JetBrains) y acceder a Aules/GVA, mientras bloquea el acceso a cualquier otro sitio de Internet (redes sociales, juegos, webs no autorizadas).</p>
-
-
+<h3 id="conclusio-del-proposit">Conclusió del propòsit</h3>
+<p>Aquest script configura un entorn de treball segur per a un <strong>alumne, aula d'informàtica o servidor de desenvolupament a la Comunitat Valenciana</strong>. Està dissenyat per permetre descarregar eines de programació (Java, Maven, JetBrains) i accedir a Aules/GVA, mentre bloqueja l'accés a qualsevol altre lloc d'Internet (xarxes socials, jocs, webs no autoritzades).</p>
 
 
 
@@ -588,6 +747,9 @@
 
 
   
+  
+
+
 
 
 
@@ -620,19 +782,6 @@
   
 </div>
       
-        
-<div class="md-social">
-  
-    
-    
-    
-    
-    <a href="mailto:jg.camarenaestruch@edu.gva.es" target="_blank" rel="noopener" title="Contacte" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M536.4-26.3c9.8-3.5 20.6-1 28 6.3s9.8 18.2 6.3 28l-178 496.9c-5 13.9-18.1 23.1-32.8 23.1-14.2 0-27-8.6-32.3-21.7l-64.2-158c-4.5-11-2.5-23.6 5.2-32.6l94.5-112.4c5.1-6.1 4.7-15-.9-20.6s-14.6-6-20.6-.9l-112.4 94.3c-9.1 7.6-21.6 9.6-32.6 5.2L38.1 216.8c-13.1-5.3-21.7-18.1-21.7-32.3 0-14.7 9.2-27.8 23.1-32.8z"/></svg>
-    </a>
-  
-</div>
-      
     </div>
   </div>
 </footer>
@@ -643,75 +792,14 @@
     </div>
     
     
-      <div class="md-consent" data-md-component="consent" id="__consent" hidden>
-        <div class="md-consent__overlay"></div>
-        <aside class="md-consent__inner">
-          <form class="md-consent__form md-grid md-typeset" name="consent">
-            
-
-
-  
-
-
-<h4>Consentiment de Cookies</h4>
-<p>Utilitzem cookies per reconèixer les vostres visites i preferències repetides, així com per mesurar l'eficàcia de la nostra documentació i si els usuaris troben el que estan cercant. Amb el vostre consentiment, ens esteu ajudant a millorar la nostra documentació.</p>
-<input class="md-toggle" type="checkbox" id="__settings" >
-<div class="md-consent__settings">
-  <ul class="task-list">
-    
-    
-      
-        
-  
-  
-    
-    
-  
-  <li class="task-list-item">
-    <label class="task-list-control">
-      <input type="checkbox" name="analytics" checked>
-      <span class="task-list-indicator"></span>
-      Google Analytics
-    </label>
-  </li>
-
-      
-    
-    
-      
-    
-    
-  </ul>
-</div>
-<div class="md-consent__controls">
-  
-    
-      <button class="md-button md-button--primary">Accepta</button>
-    
-    
-    
-  
-    
-    
-    
-      <label class="md-button" for="__settings">Gestiona la configuració</label>
-    
-  
-</div>
-          </form>
-        </aside>
-      </div>
-      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
-    
     
       
       
-      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","content.code.annotate","content.code.annotate"],"search":"../assets/javascripts/workers/search.e2d2d235.min.js","tags":null,"translations":{"clipboard.copied":"Copiat al porta-retalls","clipboard.copy":"Còpia al porta-retalls","search.result.more.one":"1 més en aquesta pàgina","search.result.more.other":"# més en aquesta pàgina","search.result.none":"Cap document coincideix","search.result.one":"1 document coincident","search.result.other":"# documents coincidents","search.result.placeholder":"Escriu per a començar a cercar","search.result.term.missing":"Desaparegut","select.version":"Selecciona la versió"},"version":null}</script>
-    
-    
-      <script src="../assets/javascripts/bundle.c2b142ea.min.js"></script>
       
-        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":[],"search":"../assets/javascripts/workers/search.e2d2d235.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.8ffeb9c9.min.js"></script>
       
     
   </body>
